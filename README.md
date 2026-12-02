@@ -20,6 +20,8 @@ The dataset contains:
 
 During exploration, we found 172 zero cholesterol values and one zero resting blood pressure value. We treated these suspicious zeros as missing values during preprocessing.
 
+The dataset contained zero exact duplicate rows. All 918 records were retained.
+
 ## Project Steps
 
 1. Explored the dataset using pandas and visualizations.
@@ -46,7 +48,7 @@ We compared eight algorithms:
 - Gradient Boosting
 - AdaBoost
 
-We evaluated accuracy, precision, recall, F1-score, and ROC-AUC.
+We evaluated accuracy, precision, recall, F1-score, and ROC-AUC. The notebook also compares confusion-matrix counts across the five validation folds for all eight models.
 
 ## Final Results
 
@@ -87,7 +89,7 @@ We developed a simple Streamlit interface where users can enter 11 feature value
 
 The application loads `heart_disease_model.joblib`, processes inputs through the saved pipeline, and displays Class 0 or Class 1.
 
-### How to Run
+## Reproduce the notebook or run the demo
 
 Clone the repository:
 
@@ -96,10 +98,10 @@ git clone https://github.com/gautam-jenis/heart-disease-prediction.git
 cd heart-disease-prediction
 ```
 
-Create and activate a virtual environment:
+With Python 3.14 installed, create and activate a virtual environment (macOS or Linux):
 
 ```bash
-python -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -109,7 +111,21 @@ Install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Run the application:
+### Notebook
+
+1. Download the [Heart Failure Prediction dataset uploaded by fedesoriano on Kaggle](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction/data).
+2. Extract `heart.csv` into the repository root, next to `heart_disease_project.ipynb` and `preprocessing.py`. The CSV is kept out of Git.
+3. From the repository root, start Jupyter Notebook using the activated environment.
+
+```bash
+python -m notebook
+```
+
+Open `heart_disease_project.ipynb` and choose **Restart Kernel and Run All Cells**. Section 10 regenerates and overwrites `heart_disease_model.joblib`. To keep the original artifact byte-for-byte, run the notebook in a separate copy of the project.
+
+### Streamlit demo
+
+The demo uses the included model file and runs without `heart.csv`. From the repository root, run:
 
 ```bash
 python -m streamlit run app.py
