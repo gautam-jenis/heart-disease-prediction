@@ -50,6 +50,16 @@ We compared eight algorithms:
 
 We evaluated accuracy, precision, recall, F1-score, and ROC-AUC. The notebook also compares confusion-matrix counts across the five validation folds for all eight models.
 
+The stratified 80/20 split (seed 42) leaves 734 records for training and validation and 184 for final testing. Model comparison and hyperparameter selection use five shuffled, stratified folds (seed 42) within the training partition. The best GridSearchCV recall values come from the folds used to choose settings.
+
+The majority-class baseline uses the same validation folds. Class 1 is the most frequent label in each fold's training portion, so the baseline predicts class 1 for every validation record.
+
+| Baseline | Accuracy | Precision | Recall | F1 | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority class | 0.553 | 0.553 | 1.000 | 0.712 | 0.500 |
+
+All eight trained models improve on the baseline in accuracy, precision, F1, and ROC-AUC. The baseline gets perfect recall by predicting every record as positive, so recall alone would favor a classifier that misses all negative cases.
+
 ## Final Results
 
 We selected SVM with PCA based on its performance during training-set experiments.
